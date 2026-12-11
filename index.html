@@ -10,20 +10,12 @@
 <body>
     <header>
         <div class="header__container">
-            <h1 class="header__title">Seriousoftware</h1>
-            <p class="header__subtitle">Our apps are no joke</p>
-            <nav>
-                <ul class="nav__list">
-                    <li class="nav__item"><a class="nav__link" href="/">Home</a></li>
-                    <li class="nav__item"><a class="nav__link" href="/fetchbag/">FetchBag</a></li>
-                    <li class="nav__item"><a class="nav__link" href="/fetchbag/support/">Support</a></li>
-                    <li class="nav__item"><a class="nav__link" href="/privacy/">Privacy</a></li>
-                </ul>
-            </nav>
+            <h1 class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></h1>
+            <p class="header__subtitle">Our Apps are no joke</p>
         </div>
     </header>
 
-    <main>
+    <main class="home-main">
         <div class="container">
 <section class="section__hero">
     <div class="company-intro">
@@ -45,6 +37,24 @@
     </div>
 
 </section>
+            <section class="product-grid" aria-label="Seriousoftware products">
+                <article class="product">
+                    <h2 class="product__title">FetchBag</h2>
+                    <p class="product__tagline">Everything Connected</p>
+                    <p class="product__description">Keep reusable information together and retrieve it from the context you remember.</p>
+                    <p class="product__links">
+                        <a class="cta" href="/fetchbag/">Learn about FetchBag</a>
+                    </p>
+                </article>
+                <article class="product">
+                    <h2 class="product__title">Seriousudoku</h2>
+                    <p class="product__tagline">Sudoku Beyond Numbers</p>
+                    <p class="product__description">A fresh perspective on Sudoku, with numbers, symbols, emoji, and custom symbol sets.</p>
+                    <p class="product__links">
+                        <a class="cta" href="/seriousudoku/">Learn about Seriousudoku</a>
+                    </p>
+                </article>
+            </section>
         </div>
     </main>
 
@@ -52,7 +62,7 @@
         <div class="footer__container">
             <ul class="footer__links">
                 <li class="footer__link"><a href="/privacy/">Privacy Policy</a></li>
-                <li class="footer__link"><a href="/fetchbag/support/">Support</a></li>
+                <li class="footer__link"><a href="/support/">Support</a></li>
             </ul>
             <p class="footer__copyright">© 2026 Seriousoftware. All rights reserved.</p>
         </div>

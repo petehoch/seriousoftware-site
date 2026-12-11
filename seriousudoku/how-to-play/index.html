@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn the basic rules of Sudoku with Seriousudoku.">
+    <title>How to Play Sudoku — Seriousudoku</title>
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+    <header><div class="header__container"><h1 class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></h1><p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
+    </div></header>
+    <main><div class="container documentation">
+        <section class="section__hero"><h1 class="hero__title">How to Play Sudoku</h1><p class="hero__subtitle">Nine symbols. Nine places. One rule for each row, column, and box.</p></section>
+        <section>
+            <h2>The rules</h2>
+            <p>A Sudoku board has 81 cells arranged in nine rows, nine columns, and nine 3×3 boxes. Fill every empty cell so each of the nine symbols appears exactly once in every row, column, and box. Leave the original clues in place.</p>
+            <p>Sudoku is a logic puzzle. The symbols can be numbers, letters, or anything else you can tell apart. You never need to add or subtract them.</p>
+            <figure class="documentation__figure">
+                <svg viewBox="0 0 300 300" width="300" height="300" style="max-width: 100%; height: auto;" role="img" aria-labelledby="board-title board-desc">
+                    <title id="board-title">Rows, columns, and boxes on a Sudoku board</title>
+                    <desc id="board-desc">A nine by nine grid. R marks a horizontal row, C marks a vertical column, and B marks a three by three box. Thick lines outline each box.</desc>
+                    <g transform="translate(15 15)" fill="none" stroke="currentColor">
+                        <path d="M0 30h270 M0 60h270 M0 120h270 M0 150h270 M0 210h270 M0 240h270 M30 0v270 M60 0v270 M120 0v270 M150 0v270 M210 0v270 M240 0v270"/>
+                        <path d="M0 0h270v270H0Z M0 90h270 M0 180h270 M90 0v270 M180 0v270" stroke-width="3"/>
+                    </g>
+                    <g fill="currentColor" text-anchor="middle" font-size="14">
+                        <text x="30 60 90 120 150 180 210 240 270" y="35">RRRRRRRRR</text>
+                        <text x="30" y="65">C<tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan></text>
+                        <text x="240" y="245">B</text>
+                    </g>
+                </svg>
+                <figcaption>R marks the top row, C marks the left column below it, and B marks the bottom right box.</figcaption>
+            </figure>
+            <h2>Make your first deduction</h2>
+            <p>If a row contains 1 through 8 and has one empty cell, the missing symbol is 9. With letters A through I, the same row would be missing I. In either case, check the column and box when deciding which symbols can go in a cell.</p>
+        </section>
+        <nav class="documentation__nav" aria-label="Related documentation"><div class="documentation__links">
+            <a class="cta" href="/seriousudoku/getting-started/">Getting Started</a>
+            <a class="cta cta--secondary" href="/seriousudoku/techniques/">Solving Techniques</a>
+        </div></nav>
+    </div></main>
+    <footer>
+        <div class="footer__container">
+            <ul class="footer__links">
+                <li class="footer__link"><a href="/privacy/">Privacy Policy</a></li>
+                <li class="footer__link"><a href="/support/">Support</a></li>
+            </ul>
+            <p class="footer__copyright">© 2026 Seriousoftware. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

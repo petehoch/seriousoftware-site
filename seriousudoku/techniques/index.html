@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Original Sudoku solving technique explanations for Seriousudoku players.">
+    <title>Solving Techniques — Seriousudoku</title>
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+    <header><div class="header__container"><h1 class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></h1><p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
+    </div></header>
+    <main><div class="container documentation">
+        <section class="section__hero"><h1 class="hero__title">Solving Techniques</h1><p class="hero__subtitle">Learn to recognize useful patterns.</p></section>
+        <p>A candidate is a symbol that could still fit in an empty cell. In the examples, R4C6 means row 4, column 6, and braces list candidates. Each example shows just the relevant part of a board.</p>
+        <section id="naked-singles">
+            <h2>Naked Singles</h2>
+            <p>Check the row, column, and box of an empty cell. Look for a cell with only one candidate left.</p>
+            <figure class="documentation__figure">
+                <p>R4C6 → {7}</p>
+                <figcaption>Candidate example for naked singles.</figcaption>
+            </figure>
+            <p>Every other symbol is ruled out by a clue or a solved peer. <strong>Place 7 in R4C6.</strong></p>
+        </section>
+        <section id="hidden-singles">
+            <h2>Hidden Singles</h2>
+            <p>Scan a row, column, or box for a missing symbol that appears as a candidate in only one cell.</p>
+            <figure class="documentation__figure">
+                <p>Row 4 empty cells: C2 {2, 7} · C6 {2, 5} · C8 {5, 8} · C9 {2, 8}</p>
+                <figcaption>Candidate example for hidden singles.</figcaption>
+            </figure>
+            <p>Only C2 can hold 7, even though C2 has another candidate. <strong>Place 7 in R4C2.</strong></p>
+        </section>
+        <section id="locked-candidates">
+            <h2>Locked Candidates</h2>
+            <p>Look for a symbol whose candidates in one box all lie in the same row or column.</p>
+            <figure class="documentation__figure">
+                <p>Top left box: 6 can go only in R2C1 or R2C3. Outside the box: R2C7 {4, 6}.</p>
+                <figcaption>Candidate example for locked candidates.</figcaption>
+            </figure>
+            <p>The box must place its 6 in row 2. Another 6 in that row would break the row rule. <strong>Remove 6 from R2C7, leaving 4.</strong></p>
+        </section>
+        <section id="naked-pairs">
+            <h2>Naked Pairs</h2>
+            <p>Look for two cells in the same row, column, or box with exactly the same two candidates.</p>
+            <figure class="documentation__figure">
+                <p>Row 5: C2 {3, 8} · C5 {3, 8} · C9 {3, 6, 8}</p>
+                <figcaption>Candidate example for naked pairs.</figcaption>
+            </figure>
+            <p>The two matching cells must use 3 and 8 in some order. Neither symbol can go elsewhere in the row. <strong>Remove 3 and 8 from R5C9, leaving 6.</strong></p>
+        </section>
+        <section id="hidden-pairs">
+            <h2>Hidden Pairs</h2>
+            <p>Look for two missing symbols that can each go in only the same two cells of a row, column, or box.</p>
+            <figure class="documentation__figure">
+                <p>Row 7 empty cells: C1 {2, 4, 9} · C3 {2, 6, 9} · C5 {4, 6} · C8 {4, 6}</p>
+                <figcaption>Candidate example for hidden pairs.</figcaption>
+            </figure>
+            <p>Only C1 and C3 can hold 2 or 9. Those cells are reserved for the pair. <strong>Remove 4 from R7C1 and 6 from R7C3, leaving {2, 9} in both cells.</strong></p>
+        </section>
+    </div></main>
+    <footer>
+        <div class="footer__container">
+            <ul class="footer__links">
+                <li class="footer__link"><a href="/privacy/">Privacy Policy</a></li>
+                <li class="footer__link"><a href="/support/">Support</a></li>
+            </ul>
+            <p class="footer__copyright">© 2026 Seriousoftware. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
