@@ -2,21 +2,29 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Getting Started with FetchBag — Learn how to add and organize Items, connect context, and fetch what you need.">
     <title>Getting Started — FetchBag User Guide</title>
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=site-appearance">
 </head>
-<body>
+<body class="guide">
     <header>
         <div class="header__container">
-            <h1 class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></h1>
+            <div class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></div>
             <p class="header__subtitle">Our Apps are no joke</p>
         </div>
     </header>
 
     <main>
         <div class="container">
+            <nav class="guide-nav" aria-label="FetchBag guide">
+                <a href="/fetchbag/">FetchBag</a>
+                <a href="/fetchbag/manual/">Documentation</a>
+                <a href="/fetchbag/manual/getting-started.html" aria-current="page">Getting Started</a>
+                <a href="/fetchbag/faq/">FAQ</a>
+                <a href="/support/">Support</a>
+            </nav>
             <section class="section__hero">
                 <h1 class="hero__title">Getting Started with FetchBag</h1>
             </section>
@@ -79,11 +87,6 @@
                 <p>Each device needs permission to access a referenced Document. The first time you use it on another device, FetchBag may show <strong>Reselect Document</strong>. Select the original Document in Files to give that device access. FetchBag remembers the selection on that device for future use.</p>
                 <p>If the original moves or access is lost, use <strong>Reconnect File</strong> to select the original again. A cloud file may also be temporarily unavailable or still downloading; that does not mean it has been deleted. Check that the file is available in Files and try again.</p>
                 <p>Your Document Item's title, Notes, and connections remain in FetchBag even when the original is unavailable. If the original was deleted, restore it from its storage location or a backup before reconnecting.</p>
-                <!-- Screenshot pending: /assets/images/fetchbag/manual/document-recovery.png
-                     Capture a referenced Document in 1.1.2 showing Reselect Document on
-                     another device (or Reconnect File after access is lost). Add a
-                     documentation__figure here with alt text matching the captured state.
-                     Do not add an img reference until the actual screenshot exists. -->
 
                 <h2>Connect an Item to what you remember</h2>
                 <p>Finding something later is often easier when you remember its context rather than its exact title or filename.</p>

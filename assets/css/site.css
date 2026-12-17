@@ -5,7 +5,10 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light dark;
+
   /* Colors */
+  --color-visited: #6600cc;
   --color-text: #1a1a1a;
   --color-text-muted: #666666;
   --color-background: #ffffff;
@@ -52,6 +55,20 @@
 
   /* Max content width */
   --max-width: 50rem; /* ~800px */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-visited: #d2adff;
+    --color-background: #141416;
+    --color-background-alt: #202024;
+    --color-text: #f5f5f7;
+    --color-text-muted: #bdbdc4;
+    --color-border: #48484e;
+    --color-accent: #82bfff;
+    --color-accent-hover: #badeff;
+    --color-focus: #82bfff;
+  }
 }
 
 /* ============================================================================
@@ -156,7 +173,7 @@ a:focus:not(:focus-visible) {
 }
 
 a:visited {
-  color: #6600cc;
+  color: var(--color-visited);
 }
 
 /* ============================================================================
@@ -377,7 +394,7 @@ section:first-child {
   display: inline-block;
   padding: var(--space-sm) var(--space-lg);
   background-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-background);
   text-decoration: none;
   border-radius: var(--border-radius);
   font-weight: 500;
@@ -387,12 +404,13 @@ section:first-child {
 }
 
 .cta:hover {
+  color: var(--color-background);
   background-color: var(--color-accent-hover);
   text-decoration: none;
 }
 
 .cta:visited {
-  color: #ffffff;
+  color: var(--color-background);
 }
 
 .cta:disabled {
@@ -416,13 +434,13 @@ section:first-child {
   border: 2px solid var(--color-accent);
 }
 
-.cta--secondary:hover {
-  background-color: var(--color-accent);
-  color: #ffffff;
-}
-
 .cta--secondary:visited {
   color: var(--color-accent);
+}
+
+.cta--secondary:hover {
+  background-color: var(--color-accent);
+  color: var(--color-background);
 }
 
 /* ============================================================================
@@ -643,16 +661,6 @@ details[open] > .faq__question::before {
   margin-block: 0 var(--space-md);
 }
 
-.documentation__image-missing {
-  margin: 0 auto var(--space-md) auto;
-  padding: var(--space-xl);
-  border: var(--border-width) dashed var(--color-border);
-  border-radius: var(--border-radius);
-  color: var(--color-text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  overflow-wrap: anywhere;
-}
-
 .documentation__figure figcaption {
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
@@ -795,4 +803,149 @@ details[open] > .faq__question::before {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+/* Product guides */
+.guide {
+  overflow-wrap: anywhere;
+}
+
+.guide-nav,
+.lesson__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+  margin: 0 0 var(--space-xl);
+  padding: 0 0 var(--space-sm);
+  border-top: none;
+  border-bottom: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.guide-nav a,
+.lesson__links a {
+  padding: var(--space-sm) 0;
+}
+
+.guide-nav a:first-child,
+.guide-nav [aria-current] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.guide-nav [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.guide summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.guide .documentation__figure--comparison-pair {
+  width: auto;
+  max-width: 32rem;
+  padding: var(--space-sm);
+}
+
+.guide .manual__list {
+  margin-inline: 0;
+  padding: 0;
+}
+
+@media (min-width: 48rem) {
+  .guide .manual__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .guide .manual__list li {
+    margin: 0;
+  }
+}
+
+/* Sudoku lessons share the same grid and clue positions within each page. */
+.lesson__defs {
+  position: absolute;
+}
+
+.lesson__diagram {
+  margin: var(--space-lg) auto;
+  max-width: 32rem;
+  text-align: center;
+}
+
+.lesson__diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-md);
+  fill: currentColor;
+  text-anchor: middle;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson__diagram circle {
+  fill: none;
+  stroke: currentColor;
+}
+
+.lesson__axis {
+  fill: var(--color-text-muted);
+  font-size: 18px;
+}
+
+.lesson__region {
+  fill: var(--color-accent);
+  fill-opacity: 0.04;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 3;
+}
+
+.lesson__diagram circle {
+  stroke-width: 2;
+}
+
+.lesson__mark {
+  font-size: 20px;
+  font-weight: 700;
+  fill: var(--color-accent);
+  text-decoration: underline;
+}
+
+.lesson__diagram circle + text {
+  fill: currentColor;
+  text-decoration: none;
+}
+
+.lesson__puzzle {
+  font-family: var(--font-family-mono);
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+}
+
+.lesson__answer {
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  background: var(--color-background-alt);
+}
+
+.lesson__answer summary {
+  color: var(--color-accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .faq__question::before {
+    transition: none;
+  }
 }

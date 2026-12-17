@@ -1,61 +1,181 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Original Sudoku solving technique explanations for Seriousudoku players.">
     <title>Solving Techniques — Seriousudoku</title>
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=site-appearance">
 </head>
-<body>
-    <header><div class="header__container"><h1 class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></h1><p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
+<body class="guide">
+    <header><div class="header__container"><div class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></div><p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
     </div></header>
     <main><div class="container documentation">
-        <section class="section__hero"><h1 class="hero__title">Solving Techniques</h1><p class="hero__subtitle">Learn to recognize useful patterns.</p></section>
-        <p>A candidate is a symbol that could still fit in an empty cell. In the examples, R4C6 means row 4, column 6, and braces list candidates. Each example shows just the relevant part of a board.</p>
+        <nav class="guide-nav" aria-label="Seriousudoku guide">
+            <a href="/seriousudoku/">Seriousudoku</a>
+            <a href="/seriousudoku/documentation/">Documentation</a>
+            <a href="/seriousudoku/getting-started/">Getting Started</a>
+            <a href="/seriousudoku/faq/">FAQ</a>
+            <a href="/support/">Support</a>
+        </nav>
+        <section class="section__hero">
+            <h1 class="hero__title">Solving Techniques</h1>
+            <p class="hero__subtitle">Five ways to find your next move on the same Sudoku board.</p>
+        </section>
+        <p>Start with the <a href="/seriousudoku/how-to-play/">rules of Sudoku</a> if you’re new to the puzzle. A <strong>candidate</strong> is a digit that could still fit in an empty cell. Singles tell you what to place. Locked candidates and pairs help you cross possibilities off your list.</p>
+        <nav aria-label="Techniques" class="lesson__links" id="techniques">
+            <a href="#naked-singles">Naked Singles</a>
+            <a href="#hidden-singles">Hidden Singles</a>
+            <a href="#locked-candidates">Locked Candidates</a>
+            <a href="#naked-pairs">Naked Pairs</a>
+            <a href="#hidden-pairs">Hidden Pairs</a>
+        </nav>
+        <p>Each example starts fresh. <strong>R8C6</strong> means row 8, column 6. Outlines show the groups to check. Look for a circled question mark in the target cell. Underlined digits are candidates, so <strong>26</strong> means 2 or 6. Only the candidates needed for each example are marked.</p>
+        <details class="lesson__answer">
+            <summary>See the starting puzzle as text</summary>
+            <p>Copy these nine rows to try the puzzle on paper. Each dot is an empty cell. Spaces separate the boxes.</p>
+            <pre class="lesson__puzzle">.9. .48 ..3
+4.. 3.1 .6.
+7.. ... 8.5
+
+... 7.3 .16
+1.. 4.5 387
+... ... ...
+
+31. .9. 7..
+... ... 4.2
+... .57 ..1</pre>
+        </details>
+        <svg class="lesson__defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs><g id="grid">
+                <path fill="none" stroke="currentColor" stroke-width="1" d="M40 0v360 M80 0v360 M160 0v360 M200 0v360 M280 0v360 M320 0v360 M0 40h360 M0 80h360 M0 160h360 M0 200h360 M0 280h360 M0 320h360"/>
+                <path fill="none" stroke="currentColor" stroke-width="3" d="M0 0H360V360H0Z M120 0v360 M240 0v360 M0 120h360 M0 240h360"/>
+                <g class="lesson__axis" font-size="18">
+                    <text x="20 60 100 140 180 220 260 300 340" y="-12">123456789</text>
+                    <text x="-18 -18 -18 -18 -18 -18 -18 -18 -18" y="26 66 106 146 186 226 266 306 346">123456789</text>
+                </g>
+                <text x="60 180 220 340" y="28">9483</text>
+                <text x="20 140 220 300" y="68">4316</text>
+                <text x="20 260 340" y="108">785</text>
+                <text x="140 220 300 340" y="148">7316</text>
+                <text x="20 140 220 260 300 340" y="188">145387</text>
+                <text x="20 60 180 260" y="268">3197</text>
+                <text x="260 340" y="308">42</text>
+                <text x="180 220 340" y="348">571</text>
+            </g></defs>
+        </svg>
         <section id="naked-singles">
             <h2>Naked Singles</h2>
-            <p>Check the row, column, and box of an empty cell. Look for a cell with only one candidate left.</p>
-            <figure class="documentation__figure">
-                <p>R4C6 → {7}</p>
-                <figcaption>Candidate example for naked singles.</figcaption>
+            <p>Pick one empty cell. Cross off every digit already used in its row, column, or box. When just one candidate survives, you can place it.</p>
+            <h3>Which digit fits the cell?</h3>
+            <figure class="lesson__diagram">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The circle marks R8C6. Check row 8, column 6, and the bottom-middle box.">
+                    <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="283" width="354" height="34" rx="5"/>
+                    <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="203" y="3" width="34" height="354" rx="5"/>
+                    <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="123" y="243" width="114" height="114" rx="5"/>
+                    <use href="#grid"/>
+                    <circle fill="none" stroke="currentColor" stroke-width="2" cx="220" cy="300" r="15"/>
+                    <text class="lesson__mark" x="220" y="307">?</text>
+                </svg>
+                <figcaption>The circle marks R8C6. Check row 8, column 6, and the bottom-middle box.</figcaption>
             </figure>
-            <p>Every other symbol is ruled out by a clue or a solved peer. <strong>Place 7 in R4C6.</strong></p>
+            <p>Row 8 contains 4 and 2. Column 6 contains 8, 1, 3, 5, and 7. That leaves 6 and 9. Which of those does the box rule out?</p>
+            <details class="lesson__answer">
+                <summary>Check your reasoning</summary>
+                <p>The 9 in R7C5 shares the box with the target. That removes 9, the last alternative. <strong>Place 6 in R8C6.</strong></p>
+            </details>
         </section>
         <section id="hidden-singles">
             <h2>Hidden Singles</h2>
-            <p>Scan a row, column, or box for a missing symbol that appears as a candidate in only one cell.</p>
-            <figure class="documentation__figure">
-                <p>Row 4 empty cells: C2 {2, 7} · C6 {2, 5} · C8 {5, 8} · C9 {2, 8}</p>
-                <figcaption>Candidate example for hidden singles.</figcaption>
+            <p>Choose a missing digit and scan one row, column, or box for every place it could go. A hidden single is the only place left for that digit, even if the cell has other candidates.</p>
+            <h3>Where can one digit go?</h3>
+            <figure class="lesson__diagram">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="Find the only place for 7 in row 1. The circled cell has two candidates, 2 and 7.">
+                    <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="3" width="354" height="34" rx="5"/>
+                    <use href="#grid"/>
+                    <circle fill="none" stroke="currentColor" stroke-width="2" cx="300" cy="20" r="15"/>
+                    <text class="lesson__mark" x="300" y="27">?</text>
+                </svg>
+                <figcaption>Find the only place for 7 in row 1. The circled cell has two candidates, 2 and 7.</figcaption>
             </figure>
-            <p>Only C2 can hold 7, even though C2 has another candidate. <strong>Place 7 in R4C2.</strong></p>
+            <p>The 7 in R3C1 rules out the empty cells in the top-left box. The 7 in R4C4 blocks column 4. The 7 in R7C7 blocks column 7. Where can the row still get its 7?</p>
+            <details class="lesson__answer">
+                <summary>Check your reasoning</summary>
+                <p>The only empty cell left for 7 is in column 8. <strong>Place 7 in R1C8.</strong> If you put 2 there, the row would have nowhere for its 7.</p>
+            </details>
         </section>
         <section id="locked-candidates">
             <h2>Locked Candidates</h2>
-            <p>Look for a symbol whose candidates in one box all lie in the same row or column.</p>
-            <figure class="documentation__figure">
-                <p>Top left box: 6 can go only in R2C1 or R2C3. Outside the box: R2C7 {4, 6}.</p>
-                <figcaption>Candidate example for locked candidates.</figcaption>
+            <p>When every possible location for a digit in one box falls in the same row, you can cross that digit off elsewhere in the row. This is called pointing. It works with columns, too.</p>
+            <h3>Can a box reserve a row?</h3>
+            <figure class="lesson__diagram">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The underlined 9s are possibilities in the center box. The circled cell R6C9 has candidates 4 and 9.">
+                    <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="123" y="123" width="114" height="114" rx="5"/>
+                    <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="203" width="354" height="34" rx="5"/>
+                    <use href="#grid"/>
+                    <text class="lesson__mark" x="140" y="227" font-size="20" text-decoration="underline">9</text>
+                    <text class="lesson__mark" x="220" y="227" font-size="20" text-decoration="underline">9</text>
+                    <circle fill="none" stroke="currentColor" stroke-width="2" cx="340" cy="220" r="15"/>
+                    <text class="lesson__mark" x="340" y="227">?</text>
+                </svg>
+                <figcaption>The underlined 9s are possibilities in the center box. The circled cell R6C9 has candidates 4 and 9.</figcaption>
             </figure>
-            <p>The box must place its 6 in row 2. Another 6 in that row would break the row rule. <strong>Remove 6 from R2C7, leaving 4.</strong></p>
+            <p>In the center box, all the empty cells are in column 5 or row 6. The 9 in R7C5 blocks column 5. That leaves R6C4 and R6C6 for the box’s 9. Can R6C9 also hold 9?</p>
+            <details class="lesson__answer">
+                <summary>Check your reasoning</summary>
+                <p>Either choice puts a 9 in row 6. Remove 9 from every other candidate list in that row outside the box. At R6C9 this leaves <strong>4</strong>. You can place it without knowing which of the two underlined cells takes 9.</p>
+            </details>
         </section>
         <section id="naked-pairs">
             <h2>Naked Pairs</h2>
-            <p>Look for two cells in the same row, column, or box with exactly the same two candidates.</p>
-            <figure class="documentation__figure">
-                <p>Row 5: C2 {3, 8} · C5 {3, 8} · C9 {3, 6, 8}</p>
-                <figcaption>Candidate example for naked pairs.</figcaption>
+            <p>Find two cells in one row, column, or box that each have exactly the same two candidates. Together they must use both digits, so other cells in that group can use neither.</p>
+            <h3>Which two cells have the same two choices?</h3>
+            <figure class="lesson__diagram">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="Row 5 has three gaps. R5C2 and R5C5 each allow 2 or 6. R5C3 allows 2, 6, or 9.">
+                    <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="163" width="354" height="34" rx="5"/>
+                    <use href="#grid"/>
+                    <text class="lesson__mark" x="60" y="187" font-size="20" text-decoration="underline">26</text>
+                    <text class="lesson__mark" x="180" y="187" font-size="20" text-decoration="underline">26</text>
+                    <circle fill="none" stroke="currentColor" stroke-width="2" cx="100" cy="180" r="15"/>
+                    <text class="lesson__mark" x="100" y="187">?</text>
+                </svg>
+                <figcaption>Row 5 has three gaps. R5C2 and R5C5 each allow 2 or 6. R5C3 allows 2, 6, or 9.</figcaption>
             </figure>
-            <p>The two matching cells must use 3 and 8 in some order. Neither symbol can go elsewhere in the row. <strong>Remove 3 and 8 from R5C9, leaving 6.</strong></p>
+            <p>Row 5 needs 2, 6, and 9. The 9 at the top of column 2 and the 9 in column 5 exclude 9 from the two underlined cells. What happens if the first takes 2? What if it takes 6?</p>
+            <details class="lesson__answer">
+                <summary>Check your reasoning</summary>
+                <p>In either order, the underlined cells use up 2 and 6. Cross both off at R5C3. <strong>Place 9 in R5C3.</strong> You can leave the order of the pair undecided.</p>
+            </details>
         </section>
         <section id="hidden-pairs">
             <h2>Hidden Pairs</h2>
-            <p>Look for two missing symbols that can each go in only the same two cells of a row, column, or box.</p>
-            <figure class="documentation__figure">
-                <p>Row 7 empty cells: C1 {2, 4, 9} · C3 {2, 6, 9} · C5 {4, 6} · C8 {4, 6}</p>
-                <figcaption>Candidate example for hidden pairs.</figcaption>
+            <p>Look for two digits that can appear only in the same two cells of a group. Other candidates can hide the pair. Once you find it, remove those extra candidates from the two cells.</p>
+            <h3>Which candidate can you remove from both cells?</h3>
+            <figure class="lesson__diagram">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The underlined digits are the two to investigate. R2C2 and R2C3 each start with three candidates.">
+                    <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="43" width="354" height="34" rx="5"/>
+                    <use href="#grid"/>
+                    <text class="lesson__mark" x="60" y="67" font-size="20" text-decoration="underline">58</text>
+                    <text class="lesson__mark" x="100" y="67" font-size="20" text-decoration="underline">58</text>
+                </svg>
+                <figcaption>The underlined digits are the two to investigate. R2C2 and R2C3 each start with three candidates.</figcaption>
             </figure>
-            <p>Only C1 and C3 can hold 2 or 9. Those cells are reserved for the pair. <strong>Remove 4 from R7C1 and 6 from R7C3, leaving {2, 9} in both cells.</strong></p>
+            <p>Here are all the gaps in row 2. Columns 2 and 3 each allow <strong>2, 5, 8</strong>. Column 5 allows <strong>2, 7</strong>, column 7 allows <strong>2, 9</strong>, and column 9 allows only <strong>9</strong>. Where can 5 and 8 go?</p>
+            <details class="lesson__answer">
+                <summary>Check your reasoning</summary>
+                <p>Only columns 2 and 3 can take either digit. Putting 2 in one would leave a single cell for both 5 and 8. <strong>Remove 2 from R2C2 and R2C3.</strong> Each now has just 5 and 8. This step rules out a possibility without placing a digit.</p>
+            </details>
+        </section>
+        <section>
+            <h2>How to tell the pairs apart</h2>
+            <p>With a <a href="#naked-pairs">naked pair</a>, start with two cells and ask which digits they can hold. Cross those digits off <strong>outside</strong> the pair. With a <a href="#hidden-pairs">hidden pair</a>, start with two digits and ask where they can go. Cross the extra candidates off <strong>inside</strong> the pair.</p>
+            <p>Try the same distinction with singles. In row 5, which digit can go in just one place?</p>
+            <details class="lesson__answer">
+                <summary>Check the hidden single in row 5</summary>
+                <p>Only column 3 can hold 9. That’s the same placement you found using the naked pair. Spotting either pattern is enough to make the move.</p>
+            </details>
+            <p><a href="#techniques">Back to the five techniques</a></p>
         </section>
     </div></main>
     <footer>

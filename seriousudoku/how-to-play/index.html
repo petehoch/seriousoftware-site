@@ -1,43 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Learn the basic rules of Sudoku with Seriousudoku.">
     <title>How to Play Sudoku — Seriousudoku</title>
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=site-appearance">
 </head>
-<body>
-    <header><div class="header__container"><h1 class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></h1><p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
+<body class="guide">
+    <header><div class="header__container"><div class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></div><p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
     </div></header>
     <main><div class="container documentation">
-        <section class="section__hero"><h1 class="hero__title">How to Play Sudoku</h1><p class="hero__subtitle">Nine symbols. Nine places. One rule for each row, column, and box.</p></section>
-        <section>
-            <h2>The rules</h2>
-            <p>A Sudoku board has 81 cells arranged in nine rows, nine columns, and nine 3×3 boxes. Fill every empty cell so each of the nine symbols appears exactly once in every row, column, and box. Leave the original clues in place.</p>
-            <p>Sudoku is a logic puzzle. The symbols can be numbers, letters, or anything else you can tell apart. You never need to add or subtract them.</p>
-            <figure class="documentation__figure">
-                <svg viewBox="0 0 300 300" width="300" height="300" style="max-width: 100%; height: auto;" role="img" aria-labelledby="board-title board-desc">
-                    <title id="board-title">Rows, columns, and boxes on a Sudoku board</title>
-                    <desc id="board-desc">A nine by nine grid. R marks a horizontal row, C marks a vertical column, and B marks a three by three box. Thick lines outline each box.</desc>
-                    <g transform="translate(15 15)" fill="none" stroke="currentColor">
-                        <path d="M0 30h270 M0 60h270 M0 120h270 M0 150h270 M0 210h270 M0 240h270 M30 0v270 M60 0v270 M120 0v270 M150 0v270 M210 0v270 M240 0v270"/>
-                        <path d="M0 0h270v270H0Z M0 90h270 M0 180h270 M90 0v270 M180 0v270" stroke-width="3"/>
-                    </g>
-                    <g fill="currentColor" text-anchor="middle" font-size="14">
-                        <text x="30 60 90 120 150 180 210 240 270" y="35">RRRRRRRRR</text>
-                        <text x="30" y="65">C<tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan><tspan x="30" dy="30">C</tspan></text>
-                        <text x="240" y="245">B</text>
-                    </g>
-                </svg>
-                <figcaption>R marks the top row, C marks the left column below it, and B marks the bottom right box.</figcaption>
-            </figure>
-            <h2>Make your first deduction</h2>
-            <p>If a row contains 1 through 8 and has one empty cell, the missing symbol is 9. With letters A through I, the same row would be missing I. In either case, check the column and box when deciding which symbols can go in a cell.</p>
+        <nav class="guide-nav" aria-label="Seriousudoku guide">
+            <a href="/seriousudoku/">Seriousudoku</a>
+            <a href="/seriousudoku/documentation/">Documentation</a>
+            <a href="/seriousudoku/getting-started/">Getting Started</a>
+            <a href="/seriousudoku/faq/">FAQ</a>
+            <a href="/support/">Support</a>
+        </nav>
+        <section class="section__hero">
+            <h1 class="hero__title">How to Play Sudoku</h1>
+            <p class="hero__subtitle">Start with one empty square.</p>
         </section>
-        <nav class="documentation__nav" aria-label="Related documentation"><div class="documentation__links">
-            <a class="cta" href="/seriousudoku/getting-started/">Getting Started</a>
-            <a class="cta cta--secondary" href="/seriousudoku/techniques/">Solving Techniques</a>
-        </div></nav>
+        <p>Sudoku is a logic puzzle. The digits 1 through 9 are labels, so you never have to add or multiply them. You could play the same puzzle with nine different letters or shapes.</p>
+        <h2>One rule for rows, columns, and boxes</h2>
+        <p>Keep the starting symbols, called <strong>clues</strong>, in place. Fill the empty squares, called <strong>cells</strong>, so each symbol appears exactly once in each of these groups.</p>
+        <ul>
+            <li>A <strong>row</strong> runs across the board from left to right.</li>
+            <li>A <strong>column</strong> runs from top to bottom.</li>
+            <li>A <strong>box</strong> is a block of three rows by three columns inside the heavy lines.</li>
+        </ul>
+        <svg class="lesson__defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs><g id="grid">
+                <path fill="none" stroke="currentColor" stroke-width="1" d="M40 0v360 M80 0v360 M160 0v360 M200 0v360 M280 0v360 M320 0v360 M0 40h360 M0 80h360 M0 160h360 M0 200h360 M0 280h360 M0 320h360"/>
+                <path fill="none" stroke="currentColor" stroke-width="3" d="M0 0H360V360H0Z M120 0v360 M240 0v360 M0 120h360 M0 240h360"/>
+                <g class="lesson__axis" font-size="18">
+                    <text x="20 60 100 140 180 220 260 300 340" y="-12">123456789</text>
+                    <text x="-18 -18 -18 -18 -18 -18 -18 -18 -18" y="26 66 106 146 186 226 266 306 346">123456789</text>
+                </g>
+                <text x="20 60 100 140 180 220 260 340" y="28">69254813</text>
+                <text x="20 140 220 300" y="68">4316</text>
+                <text x="20 260 340" y="108">785</text>
+                <text x="140 220 300 340" y="148">7316</text>
+                <text x="20 140 220 260 300 340" y="188">145387</text>
+                <text x="20 60 180 260" y="268">3197</text>
+                <text x="260 340" y="308">42</text>
+                <text x="180 220 340" y="348">571</text>
+            </g></defs>
+        </svg>
+        <h2>What’s missing from the top row?</h2>
+        <figure class="lesson__diagram">
+            <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The circled cell is in row 1, column 8, in the top-right box.">
+                <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="3" width="354" height="34" rx="5"/>
+                <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="283" y="3" width="34" height="354" rx="5"/>
+                <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="243" y="3" width="114" height="114" rx="5"/>
+                <use href="#grid"/>
+                <circle fill="none" stroke="currentColor" stroke-width="2" cx="300" cy="20" r="15"/>
+                <text class="lesson__mark" x="300" y="27">?</text>
+            </svg>
+            <figcaption>The numbers outside the grid label rows and columns. The three outlines meet at the question mark.</figcaption>
+        </figure>
+        <p>Read across the top row. You have <strong>6, 9, 2, 5, 4, 8, 1, ?, 3</strong>. Count from 1 to 9, checking off each digit you can see. Which one is missing?</p>
+        <details class="lesson__answer">
+            <summary>Check your first move</summary>
+            <p><strong>Put 7 in row 1, column 8.</strong> Every other digit already appears in the row. Look down column 8 and inside the top-right box. Neither contains a 7, so the move fits all three groups.</p>
+        </details>
+        <h2>What if several symbols fit?</h2>
+        <p>Write the possibilities lightly in the cell. Each possibility is a <strong>candidate</strong>. Move on to another cell and come back when you have more information. Each time you place a symbol, cross it off the candidate lists in its row, column, and box.</p>
+        <p>Ready to try a cell with more gaps around it? Learn to <a href="/seriousudoku/techniques/#naked-singles">find a naked single</a> or explore all five <a href="/seriousudoku/techniques/">solving techniques</a>.</p>
     </div></main>
     <footer>
         <div class="footer__container">

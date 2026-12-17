@@ -2,20 +2,28 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Seriousudoku documentation for gameplay, symbol sets, pencil mode, and Magic features.">
+    <meta name="description" content="Learn how to play Seriousudoku, customize symbols, manage games, use hints, and find keyboard shortcuts and accessibility settings.">
     <title>Documentation — Seriousudoku</title>
-    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=site-appearance">
 </head>
-<body>
+<body class="guide">
     <header>
         <div class="header__container">
-            <h1 class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></h1>
+            <div class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></div>
             <p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
         </div>
     </header>
     <main>
         <div class="container documentation">
+            <nav class="guide-nav" aria-label="Seriousudoku guide">
+                <a href="/seriousudoku/">Seriousudoku</a>
+                <a href="/seriousudoku/documentation/" aria-current="page">Documentation</a>
+                <a href="/seriousudoku/getting-started/">Getting Started</a>
+                <a href="/seriousudoku/faq/">FAQ</a>
+                <a href="/support/">Support</a>
+            </nav>
             <section class="section__hero">
                 <h1 class="hero__title">Seriousudoku Documentation</h1>
                 <p class="hero__subtitle">Learn the game, explore the board, and find help.</p>
@@ -27,27 +35,159 @@
                     <li><a href="/seriousudoku/techniques/">Solving Techniques</a><br>Study common logic techniques with original examples.</li>
                     <li><a href="#symbol-sets" id="symbol-sets-link">Symbol Sets</a></li>
                     <li><a href="#pencil-mode">Pencil Mode</a></li>
-                    <li><a href="#magic-undo">Magic Undo</a></li>
                     <li><a href="#magic-pencil">Magic Pencil</a></li>
-                    <li><a href="#game-management">Undo, Redo, and Game Management</a></li>
+                    <li><a href="#magic-undo">Magic Undo</a></li>
+                    <li><a href="#undo-redo">Undo and Redo</a></li>
+                    <li><a href="#game-management">Game Management and Saved Progress</a></li>
+                    <li><a href="#difficulty">Difficulty Levels</a></li>
                     <li><a href="#hints">Hints</a></li>
-                    <li><a href="#preferences">Preferences</a></li>
-                    <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
+                    <li><a href="#preferences">Settings and Preferences</a></li>
+                    <li><a href="#keyboard-shortcuts">Keyboard Support</a></li>
                     <li><a href="#accessibility">Accessibility</a></li>
-                    <li><a href="/seriousudoku/faq/">Frequently Asked Questions</a></li>
-                    <li><a href="/support/">Support</a></li>
                     <li><a href="/seriousudoku/acknowledgments/">Acknowledgments</a></li>
                 </ul>
             </nav>
-            <section id="symbol-sets"><h2>Symbol Sets</h2><p>Play with numbers, letters, Roman numerals, shapes, emoji, or a custom symbol set. You can change sets during a game without losing progress.</p></section>
-            <section id="pencil-mode"><h2>Pencil Mode</h2><p>Use Pencil Mode to record possible symbols in an empty cell.</p></section>
-            <section id="magic-undo"><h2>Magic Undo</h2><p>Return to your last correct move.</p></section>
-            <section id="magic-pencil"><h2>Magic Pencil</h2><p>Fill in pencil marks across the board automatically, based on your preferences.</p></section>
-            <section id="game-management"><h2>Undo, Redo, and Game Management</h2><p>You can undo and redo moves. Seriousudoku saves your progress automatically so you can resume later.</p></section>
-            <section id="hints"><h2>Hints</h2><p>Use a hint when you need help moving forward.</p></section>
-            <section id="preferences"><h2>Preferences</h2><p>Seriousudoku supports light and dark appearances.</p></section>
-            <section id="keyboard-shortcuts"><h2>Keyboard Shortcuts</h2><p>Keyboard shortcuts will be listed after verification against the application.</p></section>
-            <section id="accessibility"><h2>Accessibility</h2><p>Accessibility behavior will be documented only after final verification.</p></section>
+            <section id="symbol-sets">
+                <h2>Symbol Sets</h2>
+                <p>Open <strong>Menu</strong> (the ellipsis in a circle), choose <strong>Settings</strong>, then tap the current set under <strong>Symbols</strong>. Choose <strong>Arabic</strong>, <strong>Roman</strong>, <strong>Letters</strong>, <strong>Shapes</strong>, or <strong>Emoji</strong> under <strong>Built-in sets</strong>.</p>
+                <p>Each symbol represents a position from 1 to 9. Switch from Arabic to Letters and every 3 becomes a C, including your pencil marks. Your puzzle and progress stay the same. The set you choose also becomes the default for new games. Completed boards keep their appearance.</p>
+                <h3>Color</h3>
+                <p>For Arabic, Roman, Letters, and Shapes, choose <strong>Symbol</strong> to color the symbols or <strong>Background</strong> to color the area behind them. Choose <strong>None</strong> to turn off coloring. Emoji and custom sets keep their original appearance.</p>
+                <h3>Create a custom set</h3>
+                <p>Under <strong>Your sets</strong>, tap <strong>Create Symbol Set</strong>. Enter a name and fill in all nine positions under <strong>Nine values</strong>. Each value must be distinct and can contain 1–8 characters. Add a <strong>Spoken label (optional)</strong> if you want a symbol read aloud by a different name.</p>
+                <p>Check the live preview for symbols that look alike. If any value is longer than two characters, pencil marks for the whole set use positions 1–9. Tap <strong>Save</strong>, then select the set to use it.</p>
+                <p>Use <strong>Edit</strong> to revise a set, <strong>Duplicate</strong> to start a variation, or <strong>Delete</strong> to remove it from the list. Saved games keep their original symbols when you edit or delete a set.</p>
+            </section>
+            <section id="pencil-mode">
+                <h2>Pencil Mode</h2>
+                <p>Select an empty cell and tap the pencil button to enter note-taking mode. Choose each symbol you think could fit. Choose a marked symbol again to remove just that mark. You can move to another empty cell and keep taking notes.</p>
+                <p>Tap the crossed-out pencil to leave note-taking mode. Placing a symbol clears the pencil marks in that cell. <strong>Erase</strong> clears the selected cell’s entry or all its marks, even in Pencil Mode. Starting clues can’t be changed.</p>
+            </section>
+            <section id="magic-pencil">
+                <h2>Magic Pencil</h2>
+                <p>Press and hold the pencil button, then choose <strong>Magic Pencil</strong>. It adds missing marks to every empty cell in one move. Existing marks stay in place, and marks you removed by hand can reappear.</p>
+                <p>Under <strong>Settings</strong> → <strong>Pencil marks</strong>, <strong>Prevent conflicting marks</strong> determines what Magic Pencil adds.</p>
+                <ul>
+                    <li><strong>On</strong> — Skip symbols already placed in the cell’s row, column, or box.</li>
+                    <li><strong>Off</strong> — Fill each empty cell with all nine marks, even when <strong>Keep marks up to date</strong> is on.</li>
+                </ul>
+                <p><strong>Keep marks up to date</strong> controls what happens when you place a symbol later. For example, place a 5 and the other cells in its row, column, and box lose their 5 marks. Erasing the 5 won’t bring those marks back. Undoing the placement will.</p>
+                <div class="documentation__figure documentation__figure--comparison documentation__figure--comparison-pair">
+                    <figure class="documentation__comparison-item">
+                        <img loading="lazy" src="/assets/images/seriousudoku/magic-pencil-before.png" alt="Sudoku board with empty cells" width="1320" height="2868">
+                        <figcaption>Before Magic Pencil</figcaption>
+                    </figure>
+                    <figure class="documentation__comparison-item">
+                        <img loading="lazy" src="/assets/images/seriousudoku/magic-pencil-after.png" alt="Sudoku board with pencil marks filled in" width="1320" height="2868">
+                        <figcaption>After Magic Pencil</figcaption>
+                    </figure>
+                </div>
+            </section>
+            <section id="magic-undo">
+                <h2>Magic Undo</h2>
+                <p>Press and hold <strong>Undo</strong>, then choose <strong>Magic Undo</strong>. Seriousudoku returns to the most recent point when every entry agreed with the solution and selects the cell where the mistake occurred.</p>
+                <p>Magic Undo ignores pencil marks when checking for mistakes. It rewinds every move since that point, including correct entries and changes to marks. Use <strong>Redo</strong> to step forward again. If your entries are correct or the mistake predates the available undo history, the board stays as it is.</p>
+                <div class="documentation__figure documentation__figure--comparison documentation__figure--comparison-pair">
+                    <figure class="documentation__comparison-item">
+                        <img loading="lazy" src="/assets/images/seriousudoku/magic-undo-before.png" alt="Board before rewinding the incorrect entry and subsequent moves" width="1320" height="2868">
+                        <figcaption>Before Magic Undo</figcaption>
+                    </figure>
+                    <figure class="documentation__comparison-item">
+                        <img loading="lazy" src="/assets/images/seriousudoku/magic-undo-after.png" alt="Board after rewind with the cell where the mistake occurred selected" width="1320" height="2868">
+                        <figcaption>After Magic Undo</figcaption>
+                    </figure>
+                </div>
+            </section>
+            <section id="undo-redo">
+                <h2>Undo and Redo</h2>
+                <p>Tap <strong>Undo</strong> to reverse one move or <strong>Redo</strong> to restore it. Neither requires a selected cell. A single Undo can reverse a whole Magic Pencil fill or restore marks removed automatically by an entry. Making a new move after Undo clears the remaining redo history.</p>
+            </section>
+            <section id="game-management">
+                <h2>Game Management and Saved Progress</h2>
+                <p>Choose <strong>Menu</strong> → <strong>New Game</strong> and pick a difficulty. Starting another game keeps your unfinished puzzles. Seriousudoku saves progress automatically and opens the most recently updated unfinished game on launch.</p>
+                <p>When you have more than one unfinished puzzle, choose <strong>Menu</strong> → <strong>Current Games</strong>. Find the difficulty and start date, then tap <strong>Continue puzzle</strong>. Completed puzzles leave this list. Open <strong>Statistics</strong> to see how many games you’ve started and completed at each difficulty.</p>
+                <p>If a save fails, use <strong>Retry Save</strong> when offered. If you see <strong>Reload Saved Game</strong>, confirming replaces your unsaved changes with the saved version.</p>
+            </section>
+            <section id="difficulty">
+                <h2>Difficulty Levels</h2>
+                <p>Seriousudoku grades each puzzle by the simplest group of techniques that solves it. Each level includes the techniques from the levels above it in this list.</p>
+                <ul>
+                    <li><strong>Easy</strong> — Naked singles and hidden singles. Look for a cell with one possible symbol or a symbol with only one place to go.</li>
+                    <li><strong>Medium</strong> — Adds locked candidates, naked pairs, and hidden pairs.</li>
+                    <li><strong>Hard</strong> — Adds naked triples, hidden triples, and X-Wing.</li>
+                    <li><strong>Expert</strong> — Adds XY-Wing and Swordfish.</li>
+                </ul>
+                <p>See <a href="/seriousudoku/techniques/">Solving Techniques</a> for worked examples.</p>
+            </section>
+            <section id="hints">
+                <h2>Hints</h2>
+                <p>Tap <strong>Hint</strong> (the lightbulb) to highlight an area to study. You don’t need to select a cell. Expand the hint one step at a time, or close it as soon as you see the next move.</p>
+                <ul>
+                    <li><strong>Explain technique</strong> names the technique and explains how it works.</li>
+                    <li><strong>Reveal deduction</strong> shows the cells involved and what you can place or rule out. Expand <strong>Candidate evidence</strong> to see why. Numbers in parentheses refer to symbol positions.</li>
+                    <li><strong>Place Suggested Value</strong> enters the suggested symbol. If the deduction only rules out candidates, expand <strong>Next logical step</strong> when available to follow the reasoning.</li>
+                </ul>
+                <p>Hints use placed symbols and earlier deductions in the sequence. They ignore your pencil marks and leave them unchanged when ruling out candidates.</p>
+                <p>If an entry disagrees with the solution, expand <strong>Review Incorrect Entries</strong> to locate the mistakes. Correct them or use <a href="#magic-undo">Magic Undo</a>, then request another hint.</p>
+            </section>
+            <section id="preferences">
+                <h2>Settings and Preferences</h2>
+                <p>Open <strong>Menu</strong> → <strong>Settings</strong>. Tap an information button for details about a setting.</p>
+                <h3>Symbols</h3>
+                <p>Choose a <a href="#symbol-sets">symbol set and color</a> or turn on <strong>Show remaining symbol counts</strong>. Each button shows how many of that symbol are still needed, counting starting clues and your entries. Pencil marks don’t count. In Pencil Mode, pencil indicators replace the counts.</p>
+                <h3>Pencil marks</h3>
+                <ul>
+                    <li><strong>Prevent conflicting marks</strong> blocks new marks for symbols already in the row, column, or box. It also filters <a href="#magic-pencil">Magic Pencil</a>.</li>
+                    <li><strong>Keep marks up to date</strong> removes matching marks from the row, column, and box as you place symbols.</li>
+                </ul>
+                <p>Turning on either option removes existing conflicting marks. You can undo that cleanup.</p>
+                <h3>Board highlighting</h3>
+                <ul>
+                    <li><strong>Related row, column, and box</strong> highlights the areas to check when you select an empty cell.</li>
+                    <li><strong>Matching values</strong> highlights the same symbol elsewhere on the board, including cells with that pencil mark, when you select a filled cell.</li>
+                </ul>
+                <h3>Row, column, box conflict action</h3>
+                <p>These options check for repeated symbols. An entry can still disagree with the solution even if it causes no conflict.</p>
+                <ul>
+                    <li><strong>None</strong> — Allow repeated symbols without warning markers.</li>
+                    <li><strong>Warning</strong> — Allow repeated symbols and mark the conflicts.</li>
+                    <li><strong>Prevent</strong> — Block repeats and remove newer conflicting entries already on the board. Starting clues take priority, followed by the oldest entries. You can undo the cleanup.</li>
+                </ul>
+            </section>
+            <section id="keyboard-shortcuts">
+                <h2>Keyboard Support</h2>
+                <p>On iPad, connect a hardware keyboard and tap a cell to focus the board. Close Settings, Current Games, or Statistics before using game commands.</p>
+                <h3>Board navigation and symbol entry</h3>
+                <ul>
+                    <li><strong>← ↑ ↓ → — Move selection.</strong> Move one cell at a time, including over starting clues. Movement stops at the edges. With no selection, the first move starts from the top-left cell.</li>
+                    <li><strong>1–9 or A–I — Enter a symbol.</strong> Both key ranges follow the order of the nine symbol buttons. For example, 3 and C both enter the third symbol, even with Shapes or Emoji. Uppercase and lowercase letters work alike.</li>
+                    <li><strong>N — Toggle Pencil Mode.</strong> In an empty cell, use the same symbol keys to add or remove individual marks. Press N again to return to regular entry.</li>
+                    <li><strong>Delete — Erase.</strong> Clear your entry or all pencil marks in the selected cell.</li>
+                </ul>
+                <p>Entry and erasing require a selected cell that isn’t a starting clue. The same conflict settings apply to keyboard and onscreen entry.</p>
+                <h3>Game commands</h3>
+                <p>These commands don’t require a selected cell. You can also toggle Pencil Mode before selecting a cell.</p>
+                <ul>
+                    <li><strong>⌘Z — Undo.</strong> Reverse the last move if one is available.</li>
+                    <li><strong>⇧⌘Z — Redo.</strong> Restore the next undone move if available.</li>
+                    <li><strong>? or ⇧⌘H — Hint.</strong> Request a logical step for the current puzzle.</li>
+                    <li><strong>Escape — Skip or dismiss the celebration.</strong> Press once during the animation to skip to COMPLETE. Press again to dismiss it.</li>
+                </ul>
+                <p>For Magic Pencil and Magic Undo, press and hold the corresponding onscreen button.</p>
+            </section>
+            <section id="accessibility">
+                <h2>Accessibility</h2>
+                <p>These descriptions cover features implemented in Seriousudoku 1.0. Full VoiceOver operation and end-to-end accessibility across devices have not been formally verified for this guide.</p>
+                <h3>Dark Interface</h3>
+                <p>Seriousudoku follows your device’s light or dark appearance. The board and symbol colors adjust automatically. You can also change <a href="#symbol-sets">symbol coloring</a> independently in Settings.</p>
+                <h3>Reduced Motion</h3>
+                <p>Turn on <strong>Reduce Motion</strong> in your device’s accessibility settings. Seriousudoku simplifies the opening animation, switches Pencil Mode without animating the symbol buttons, and uses a short fade for the completion celebration.</p>
+                <h3>Board labels for VoiceOver</h3>
+                <p>Each cell identifies its row and column. Filled cells describe the symbol, its position from 1 to 9, and whether it’s a starting clue or your entry. Empty cells list any pencil marks. Cells can also identify a hint area or announce “Needs review.”</p>
+                <p>Use the optional spoken labels in a custom symbol set to give each symbol a name that’s easy to recognize by ear.</p>
+                <h3>Remaining symbol counts</h3>
+                <p>When counts are visible, the symbol buttons include the counts in their accessibility values. Turning on <strong>Increase Contrast</strong> or <strong>Reduce Transparency</strong> displays the counts at full opacity.</p>
+            </section>
         </div>
     </main>
     <footer>
