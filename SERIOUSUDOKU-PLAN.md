@@ -38,13 +38,43 @@ Use real release captures with sample data. Add each image only after approval.
 | `assets/images/seriousudoku/hint-deduction.png` | Active puzzle with the hint deduction and Candidate evidence expanded for a placement, showing Place Suggested Value | Connect the highlighted cells to the reasoning and the optional placement. |
 | `assets/images/fetchbag/manual/document-recovery.png` | FetchBag 1.1.2 Document Item with access to a referenced file lost and Reconnect File visible | Show where to restore access to the original document. |
 
+## Stage 3 review
+
+Stages 1 and 2 are published. Stage 3 is local and awaiting review.
+
+- Checked the September 8, 2026 FetchBag launch and December 16, 2026 Seriousudoku launch against Apple’s U.S. release dates. The ZIP overviews reflect FetchBag 1.1.2 and Seriousudoku 1.0.
+- The sitemap covers 19 canonical pages. Both legacy support URLs redirect to the shared support page. Registration instructions are in README.md.
+- Existing square product icons supply social previews. On the homepage, services that choose one image may show only FetchBag. Keep previews and original downloadable artwork separate.
+- Safari checked both palettes across 21 local URLs at four widths. The light palette was forced in a test page. WebKit also checked both system appearances. Validate real sharing service previews after publication.
+
+### Requested social artwork
+
+Supply 1200 × 630 pixel images with key elements centered and room for cropping. Save under `assets/images/social/`. Prioritize the company artwork because FetchBag is currently the first homepage preview. These images can follow publication.
+
+| File | Content |
+| --- | --- |
+| `assets/images/social/seriousoftware.png` | Company name and both app icons. Prioritize this image for the homepage. |
+| `assets/images/social/fetchbag.png` | FetchBag icon, name, tagline, and a representative application screenshot using sample data. |
+| `assets/images/social/seriousudoku.png` | Seriousudoku icon, name, Sudoku Beyond Numbers tagline, and a legible board with shapes. |
+
+### Press kit artwork follow-up
+
+Use the owner’s supplied App Store captures. Keep the instructional images. When press text or assets change, rebuild the affected archive, verify its integrity and overview, and compare all PNGs with their individual downloads.
+
+- [ ] Seriousudoku — Add traditional Sudoku in light mode, shapes with colored backgrounds, emoji gameplay, and iPad gameplay.
+- [ ] Seriousudoku — Add native Mac and Apple Vision Pro gameplay captures only after each respective release.
+- [ ] FetchBag — Obtain a current 1024 × 1024 application icon.
+- [ ] FetchBag — Refresh screenshots and product information when 1.2 ships.
+
 ## Website TODO
 
-- [ ] Review the Stage 2 changes before committing, pushing, or deploying. Check the guide on physical devices in Safari, including keyboard navigation, reduced motion and contrast.
+- [ ] Review the final Stage 3 revisions before committing, pushing, or deploying. Check the guide on physical devices in Safari, including keyboard navigation, reduced motion and contrast.
 - [ ] Verify the live pages, links, and download button after authorized deployment.
 - [ ] Update the landing page, metadata, and FAQ as each native Mac and Apple Vision Pro version becomes available after Apple approval.
 - [ ] Capture and review the screenshots listed above.
 - [ ] Check keyboard shortcuts and VoiceOver on an iPad. When the native Mac version ships, update Keyboard Support. The 1.0 source shares board keys, Undo, Redo, and Hint across both platforms. macOS also exposes New Game, Current Games…, and Statistics… in the menu bar without assigning shortcuts. Escape also acts as the Mac cancel action during the celebration.
-- [ ] Leave SEO, social sharing metadata, press kits, and promotional material for Stage 3.
+- [ ] Replace temporary icon previews when dedicated artwork arrives. Update image URLs, dimensions, alt text, and Twitter card sizes. Consider a smaller web export of the 2.47 MB Seriousudoku icon while retaining the original press download.
+- [ ] After publication, test the two ZIP downloads, validate the live structured data, and check previews in LinkedIn, Facebook, and Messages.
+- [ ] Register the domain and sitemap with Google and Bing using README.md. Check indexing and canonical selection for the guides and product pages.
 
 Pause after each stage for review. Commit, push, and deploy only with explicit authorization.

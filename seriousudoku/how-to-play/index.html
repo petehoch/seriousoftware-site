@@ -4,9 +4,42 @@
     <meta charset="utf-8">
     <meta name="color-scheme" content="light dark">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Learn the basic rules of Sudoku with Seriousudoku.">
-    <title>How to Play Sudoku — Seriousudoku</title>
-    <link rel="stylesheet" href="/assets/css/site.css?v=site-appearance">
+    <title>How to Play Sudoku — Rules and a First Move for Beginners</title>
+    <meta name="description" content="Learn the rules of Sudoku with a labeled board. Check a row, column, and box, then try your first move and reveal the answer.">
+    <link rel="canonical" href="https://seriousoftware.com/seriousudoku/how-to-play/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Seriousoftware",
+          "item": "https://seriousoftware.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Seriousudoku",
+          "item": "https://seriousoftware.com/seriousudoku/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Documentation",
+          "item": "https://seriousoftware.com/seriousudoku/documentation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "How to Play Sudoku",
+          "item": "https://seriousoftware.com/seriousudoku/how-to-play/"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=stage3">
 </head>
 <body class="guide">
     <header><div class="header__container"><div class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></div><p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
@@ -23,14 +56,10 @@
             <h1 class="hero__title">How to Play Sudoku</h1>
             <p class="hero__subtitle">Start with one empty square.</p>
         </section>
-        <p>Sudoku is a logic puzzle. The digits 1 through 9 are labels, so you never have to add or multiply them. You could play the same puzzle with nine different letters or shapes.</p>
-        <h2>One rule for rows, columns, and boxes</h2>
-        <p>Keep the starting symbols, called <strong>clues</strong>, in place. Fill the empty squares, called <strong>cells</strong>, so each symbol appears exactly once in each of these groups.</p>
-        <ul>
-            <li>A <strong>row</strong> runs across the board from left to right.</li>
-            <li>A <strong>column</strong> runs from top to bottom.</li>
-            <li>A <strong>box</strong> is a block of three rows by three columns inside the heavy lines.</li>
-        </ul>
+        <p>Sudoku is a logic puzzle played on a board of 81 cells, arranged in nine rows and nine columns. The board is also divided into nine smaller 3 × 3 boxes.</p>
+        <p>Some cells already contain symbols when the game begins. These are called <strong>clues</strong> and cannot be changed.</p>
+        <p>Your goal is to fill every empty cell so that each of the nine symbols appears exactly once in every row, column and box.</p>
+        <p>Although Sudoku traditionally uses the numbers 1 through 9, no mathematics is required. You can play the same puzzle with letters, shapes, emoji or any nine distinct symbols.</p>
         <svg class="lesson__defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <defs><g id="grid">
                 <path fill="none" stroke="currentColor" stroke-width="1" d="M40 0v360 M80 0v360 M160 0v360 M200 0v360 M280 0v360 M320 0v360 M0 40h360 M0 80h360 M0 160h360 M0 200h360 M0 280h360 M0 320h360"/>
@@ -67,12 +96,14 @@
             <p><strong>Put 7 in row 1, column 8.</strong> Every other digit already appears in the row. Look down column 8 and inside the top-right box. Neither contains a 7, so the move fits all three groups.</p>
         </details>
         <h2>What if several symbols fit?</h2>
-        <p>Write the possibilities lightly in the cell. Each possibility is a <strong>candidate</strong>. Move on to another cell and come back when you have more information. Each time you place a symbol, cross it off the candidate lists in its row, column, and box.</p>
+        <p>When more than one symbol could fit in a cell, make a small note of each possibility. These are called <strong>candidates</strong>, or pencil marks.</p>
+        <p>As you solve other cells, you can eliminate candidates until only one remains. If a symbol has only one possible location within a row, column or box, you can place it there, too. You don't need to guess.</p>
         <p>Ready to try a cell with more gaps around it? Learn to <a href="/seriousudoku/techniques/#naked-singles">find a naked single</a> or explore all five <a href="/seriousudoku/techniques/">solving techniques</a>.</p>
     </div></main>
     <footer>
         <div class="footer__container">
             <ul class="footer__links">
+                <li class="footer__link"><a href="/news/">News &amp; Releases</a></li>
                 <li class="footer__link"><a href="/privacy/">Privacy Policy</a></li>
                 <li class="footer__link"><a href="/support/">Support</a></li>
             </ul>

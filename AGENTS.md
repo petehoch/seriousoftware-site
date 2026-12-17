@@ -1,61 +1,60 @@
-# Serious Software Website — Agent Instructions
+# Seriousoftware Website — Agent Instructions
 
 ## Quick Reference
 
-| Item | Value |
-|------|-------|
-| **Repository** | `/Users/petehoch/Dev/seriousoftware-site` |
-| **Public Site** | `https://seriousoftware.com` (via GitHub Pages) |
-| **Hosting** | GitHub Pages (CNAME: `seriousoftware.com`) |
-| **Stack** | Semantic HTML, CSS, minimal vanilla JS |
-| **No Frameworks** | No React, Next.js, Vue, CMS, npm build tools, or third-party dependencies without justification |
-| **Related App Repo** | `/Users/petehoch/Dev/hackaton2026` (FetchBag Xcode app — separate, do not move code here) |
-| **Deployment** | Push to `main` branch → GitHub Pages publishes automatically |
+| Resource | Location |
+| --- | --- |
+| Website repository | `/Users/petehoch/Dev/seriousoftware-site` |
+| Public site | https://seriousoftware.com |
+| FetchBag | https://seriousoftware.com/fetchbag/ |
+| FetchBag Xcode repository | `/Users/petehoch/Dev/hackaton2026` |
+| Seriousudoku | https://seriousoftware.com/seriousudoku/ |
+| Seriousudoku Xcode repository | `/Users/petehoch/Dev/seriousudoku` |
+| Media and support | support@seriousoftware.com |
+| Maintenance | `README.md` for indexing and release procedures, `SERIOUSUDOKU-PLAN.md` for the website TODO list |
+
+GitHub Pages serves this repository at the custom domain specified by `CNAME`. GoDaddy handles domain registration and DNS only. A push to `main` publishes automatically. Keep changes local for review unless the user authorizes publication.
 
 ## Current Status
 
-| Item | Status |
-|------|--------|
-| Root `index.html` | ✓ Exists (placeholder) — needs content |
-| `assets/css/site.css` | ✗ Not created |
-| `fetchbag/` directory | ✗ Not created |
-| FetchBag product page | ✗ Not created |
-| FetchBag manual pages | ✗ Not created |
-| Support page | ✗ Not created |
-| Privacy page | ✗ Not created |
+The company homepage, both product pages, online documentation, FAQs, shared support, and privacy policy are published. The Stage 3 review includes News & Releases, two press kits, search and sharing metadata, robots.txt and a sitemap. The current tree has 19 canonical pages and two legacy support redirects.
 
-**Next Steps:** Build Serious Software home page and FetchBag documentation incrementally, keeping the site deployable and functional after each meaningful change.
+- **FetchBag 1.1.2** — Everything. Relevant. Connected. Organize reusable text, links, images, and document references. Find Items through remembered context, QuickBag, saved FetchBags, and Apple Shortcuts.
+- **Seriousudoku 1.0** — Sudoku Beyond Numbers. Play offline using built-in or custom symbols. The site includes a game reference and standalone lessons for people learning Sudoku.
 
-## Project
-This repository is the public website for **Serious Software**.
+Use released app source and official listings to verify changes. Keep both app repositories independent. Do not copy application source into the website or modify either application as part of website work. Use approved artwork and real screenshots with sample data.
 
-The site is hosted by **GitHub Pages**. GoDaddy is used only for domain registration and DNS; do not use or depend on GoDaddy website-building/hosting tools.
+## Website structure
 
-## Purpose
-The site initially serves two purposes:
-1. A simple, professional public home for Serious Software.
-2. The product site, support site, privacy information, and web-based user manual for **FetchBag**.
+Directory URLs use `index.html`. Preserve the three existing FetchBag manual filenames, all published URLs, and anchors used by the apps and support.
 
-Design the structure so additional Serious Software products can be added later.
-
-## FetchBag Context
-FetchBag is an Apple-platform productivity app being developed for the RevenueCat **Shipaton**, targeting Christopher Lawley's Productivity Challenge.
-
-It brings reusable content together in one focused place:
-- Text snippets
-- Images
-- Files
-- Documents
-
-It should be more purpose-built than Notes without becoming a general-purpose file manager.
-
-The core problem is **retrieval, not storage**. Users should be able to retrieve content from whatever context they remember: people, places, dates, purpose, content, usage history, and relationships.
-
-Working tagline:
-
-> **Everything. Relevant. Connected.**
-
-FetchBag should feel professional, fast, polished, native to the Apple ecosystem, and useful to Apple power users. Avoid cute dog/fetch branding.
+```text
+index.html
+fetchbag/
+  index.html
+  manual/{index,getting-started,keyboard-support,shortcuts}.html
+  faq/index.html
+  support/index.html  → /support/
+  press/{index.html,fetchbag-press-kit.zip}
+seriousudoku/
+  index.html
+  documentation/index.html
+  getting-started/index.html
+  how-to-play/index.html
+  techniques/index.html
+  faq/index.html
+  acknowledgments/index.html
+  support/index.html  → /support/
+  press/{index.html,seriousudoku-press-kit.zip}
+news/index.html
+privacy/index.html
+support/index.html
+assets/css/site.css
+assets/images/{fetchbag,seriousudoku}/
+robots.txt
+sitemap.xml
+CNAME
+```
 
 ## Website Goals
 The site should feel like the public presence of a small, thoughtful independent Apple software company.
@@ -70,10 +69,10 @@ Prioritize:
 - Minimal visual clutter
 - Easy maintenance
 
-Explain FetchBag clearly without excessive marketing language. Documentation should help users accomplish tasks quickly.
+Explain both products clearly without excessive marketing language. Documentation should help users accomplish tasks quickly.
 
 ## Technical Direction
-Start deliberately simple:
+Keep the stack simple.
 - Semantic HTML
 - CSS
 - Minimal vanilla JavaScript only where clearly useful
@@ -90,7 +89,7 @@ Avoid third-party dependencies merely for convenience. The site should work as s
 - Organize CSS in a single `assets/css/site.css` file (until project scale justifies splitting)
 - Use CSS custom properties for colors, spacing, typography scales
 - Mobile-first responsive design with media queries
-- System fonts preferred; justify any web fonts by performance benefit
+- Prefer system fonts. Justify any web fonts by performance benefit
 
 **Naming conventions:**
 - BEM-style class names for components: `.component__element--modifier`
@@ -104,139 +103,6 @@ Avoid third-party dependencies merely for convenience. The site should work as s
 - Alt text on images (describe purpose/content)
 - Visible `:focus` states for all interactive elements
 - ARIA labels where semantic HTML isn't sufficient
-
-## Common Tasks
-
-**Adding a new page:**
-1. Create file in appropriate directory (e.g., `fetchbag/manual/topic.html`)
-2. Use consistent HTML structure with semantic elements
-3. Link from navigation/parent pages
-4. Test in multiple browsers and screen sizes
-5. Verify accessibility (keyboard navigation, contrast, focus states)
-
-**Updating documentation:**
-1. Check if app behavior described in user guide matches current FetchBag version
-2. Update terminology to match app UI
-3. Replace outdated screenshots with current ones
-4. Keep URLs stable for direct linking from app and support
-
-**Testing changes locally:**
-1. Open HTML files directly in browser (no build step required)
-2. Check all links work correctly
-3. Verify responsive layout at multiple breakpoints
-4. Test keyboard navigation and screen reader compatibility
-5. Validate HTML with `<html>` lang, `<meta>` tags, proper nesting
-
-**Deployment:**
-- Changes to `main` branch automatically deploy via GitHub Pages
-- No manual deployment steps needed
-- Always test locally before pushing
-- Verify live site reflects changes after push
-
-## Proposed Structure
-
-```text
-seriousoftware-site/
-├── index.html
-├── fetchbag/
-│   ├── index.html
-│   ├── manual/
-│   │   ├── index.html
-│   │   ├── getting-started.html
-│   │   ├── adding.html
-│   │   ├── fetching.html
-│   │   └── connections.html
-│   └── support/
-│       └── index.html
-├── privacy/
-│   └── index.html
-├── assets/
-│   ├── css/
-│   │   └── site.css
-│   └── images/
-├── AGENTS.md
-└── README.md
-```
-
-This is a starting point, not a requirement to create every page immediately. Prefer directory-based `index.html` pages where they produce cleaner URLs.
-
-## Serious Software Home Page
-The root site should provide a restrained introduction to Serious Software and its products. FetchBag will initially be the primary product.
-
-Conceptually:
-
-**Serious Software**
-
-**FetchBag**  
-*Everything. Relevant. Connected.*
-
-Provide a short explanation and useful destinations such as:
-- Learn More
-- User Guide
-- Support
-
-Do not make Serious Software appear larger or more established than it is. Never invent testimonials, customers, awards, partners, usage statistics, or other claims.
-
-## FetchBag Product Site
-Explain FetchBag around the problem it solves: people repeatedly need information they already possess, but retrieving the right thing at the right moment creates friction.
-
-FetchBag stores reusable content and connects it to useful context so it can be fetched again quickly.
-
-Potential product vocabulary:
-- Add
-- Fetch
-- Recently Fetched
-- Frequently Fetched
-- Relevant Now
-- Connections
-- Kits
-
-Do not describe speculative features as shipping features. Website copy and documentation must reflect the actual app.
-
-## FetchBag User Guide
-The canonical FetchBag manual should be web-based rather than primarily a PDF.
-
-Potential topics:
-- Getting Started
-- Adding to FetchBag
-- Fetching Something
-- Working with Text
-- Working with Images
-- Working with Files and Documents
-- People
-- Places
-- Dates
-- Purpose
-- Connections
-- Relevant Now
-- Kits
-- Favorites
-- Search
-- Sharing
-- Keyboard Shortcuts
-- FAQ
-
-Only document functionality that exists or is explicitly labeled as forthcoming. Significant help topics should eventually have stable URLs suitable for direct links from FetchBag and support responses.
-
-## Support and App Store URLs
-Provide stable pages suitable for App Store Connect, likely:
-
-- `https://seriousoftware.com/fetchbag/` — product/marketing
-- `https://seriousoftware.com/fetchbag/support/` — support
-- `https://seriousoftware.com/privacy/` — privacy
-
-Do not invent privacy claims. The privacy policy must accurately reflect FetchBag's actual data collection, storage, synchronization, analytics, RevenueCat usage, and other services.
-
-## Documentation Workflow
-Treat documentation as source-controlled product work.
-
-When FetchBag behavior changes:
-1. Determine whether the user guide is affected.
-2. Update relevant documentation.
-3. Keep terminology synchronized with the app UI.
-4. Never describe planned behavior as current behavior.
-
-Add screenshots as the UI stabilizes. Prefer current screenshots over mockups in user documentation.
 
 ## Design Direction
 Aim for a modern Apple-productivity aesthetic without imitating Apple's website.
@@ -272,7 +138,7 @@ Accessibility is required. Use semantic elements, sufficient contrast, keyboard-
 - Knowledgeable without being condescending
 
 **What to write about:**
-- Problems FetchBag solves and how
+- Problems each product solves and how
 - Features that exist (never speculative ones)
 - Usage examples grounded in real workflows
 - Troubleshooting and FAQ
@@ -291,10 +157,36 @@ Accessibility is required. Use semantic elements, sufficient contrast, keyboard-
 - Prefer screenshots over mockups
 - Link to official resources (support, privacy policy, App Store)
 
-## SEO and Performance
-Public pages should eventually have useful titles, meaningful meta descriptions, correct heading hierarchy, canonical URLs where appropriate, social-sharing metadata where useful, and appropriate favicon/app imagery.
+## Documentation and accessibility
 
-Keep the site lightweight. Prefer static assets, optimized images, system fonts or carefully justified web fonts, minimal JavaScript, and no unnecessary analytics or trackers.
+- Preserve the company header, footer, product cards, and unobtrusive guide navigation. Link each guide to the product, documentation index, Getting Started, FAQ, and shared support.
+- Keep Getting Started concise. Put details, settings, keyboard behavior, and exceptions in the appropriate reference. Match app labels and check platform differences against the shipped version.
+- Distinguish implemented accessibility behavior from formal testing. Only claim support that has been verified. Respect the system’s light, dark, and reduced motion settings.
+- Keep Sudoku instruction useful without an app purchase. Use original responsive HTML or SVG diagrams, descriptive text, and cues beyond color. Verify puzzle uniqueness, candidates, clue positions, and deductions after changes. Keep exercises and answers separate.
+- Check privacy disclosures against actual app behavior, storage, synchronization, subscriptions, and third-party services. Preserve required acknowledgments. Avoid tracking, analytics, advertising scripts, and unnecessary cookies.
+
+## Releases and press kits
+
+- Confirm release dates, current pricing by region, availability, and feature claims with Apple and the release source. Distinguish iPad compatibility from a native Mac release. Check the landing page, FAQ, documentation, support, privacy, and press materials together.
+- Add major launches, platform releases, and significant features to `news/index.html` only when public. Use a stable article ID, verified date in a time element, and relevant product and press links. Preserve historical dates and anchors.
+- Keep each press page and its downloadable overview in sync. When text or images change, regenerate the corresponding ZIP with the overview and original icon at its root and original screenshots in `screenshots/`. Verify archive integrity, compare every archived image byte-for-byte to its individual download, and check file sizes and contact information.
+- Preserve original image quality. Specify dimensions and meaningful alt text, lazy-load below-the-fold images, and keep ZIP downloads directly accessible.
+
+## Search and sharing
+
+- Give each page one primary heading, a unique descriptive title and description, and an absolute HTTPS canonical URL. Link related pages naturally and keep the guide navigation consistent.
+- Maintain Organization, SoftwareApplication, and BreadcrumbList JSON-LD where applicable. Keep prices, versions, and URLs accurate. Never invent reviews or ratings.
+- Keep Open Graph and Twitter card titles, descriptions, image URLs, dimensions, and alternative text current on the homepage and both product pages. Use only available assets.
+- Update `sitemap.xml` for every new, removed, or moved canonical page. Exclude redirects, fragments, and downloads. Keep both legacy support URLs canonicalized to `/support/` and preserve the sitemap reference in `robots.txt`.
+
+## Validation and publication
+
+Inspect files and Git status before editing. Preserve existing staged and unstaged work. Serve the static files locally from the repository root so absolute paths resolve. No build step is required.
+
+1. Check HTML structure, links, anchors, images, redirects, downloads, JSON-LD, and sitemap coverage.
+2. Test Safari first and check another browser. Review phone, tablet, and desktop layouts in light and dark appearance, including diagrams, contrast, keyboard focus, and expandable answers. State any limits of automated or device testing.
+3. Update the website TODO list, review the diff and ZIP contents, and report outstanding issues. Do not commit, push, or deploy without authorization.
+4. After an authorized push to `main`, verify the public pages, asset downloads, sitemap, and share previews. Follow the search registration instructions in `README.md` as needed.
 
 ## Repository Practices
 - Preserve Git history.
@@ -305,63 +197,3 @@ Keep the site lightweight. Prefer static assets, optimized images, system fonts 
 - Avoid third-party dependencies unless strongly justified.
 - Explain substantial architectural changes before implementing them.
 - Keep generated/build artifacts out of Git unless intentionally required by GitHub Pages.
-
-## Relationship to the FetchBag App
-The FetchBag Xcode application is maintained separately at:
-
-`/Users/petehoch/Dev/hackaton2026`
-
-Do not move application source code into this repository. The website may use approved screenshots, icons, descriptions, and documentation derived from the app, but the repositories should remain independently maintainable.
-
-## Current Workflow
-- **Xcode + Codex** — FetchBag development
-- **VS Code + Codex** — Serious Software website
-- **GitHub** — source control
-- **GitHub Pages** — website hosting
-- **GoDaddy** — domain registration and DNS only
-
-Work with this setup rather than introducing new tooling without a concrete benefit.
-
-## Quick Start: Common Agent Scenarios
-
-**Starting a new task:**
-1. Read the Quick Reference table to understand project basics
-2. Check Current Status to see what's implemented vs. planned
-3. Review the relevant section (Design Direction, Content Guidelines, HTML & CSS Conventions, etc.)
-4. Keep changes small and incremental—deploy after each meaningful step
-5. Test locally before committing (open HTML files directly in browser)
-6. Always preserve GitHub Pages functionality
-
-**Adding a new page:**
-1. Create directory structure as needed (e.g., `fetchbag/manual/`)
-2. Write valid HTML: semantic elements, `<html lang="en">`, proper `<meta>` tags, correct nesting
-3. Link the page from parent/navigation pages
-4. Test accessibility: keyboard navigation, color contrast, focus states
-5. Validate responsiveness at mobile and desktop breakpoints
-6. Commit with a clear message explaining the change
-
-**Updating existing content:**
-1. Before modifying, verify the change aligns with project goals (Professional, accessible, no frameworks)
-2. If editing documentation, ensure it matches current FetchBag app behavior
-3. Keep links and URLs stable
-4. Test the change doesn't break navigation or layout
-5. Commit separately from structural changes
-
-**Writing content for the site:**
-1. Use the tone and voice from Content Guidelines (professional, clear, honest)
-2. Never invent or speculate about features—only document what exists
-3. Match FetchBag app terminology exactly
-4. Prefer specific examples over generic marketing language
-5. Keep sentences concise and paragraphs focused
-6. Use heading hierarchy that makes sense (h1 → h2 → h3, etc.)
-
-## Immediate Task
-When beginning work in this repository:
-1. Inspect existing files before changing them.
-2. Preserve the functioning GitHub Pages deployment.
-3. Summarize the existing site structure.
-4. Propose the smallest useful next step.
-5. Build the Serious Software home page and FetchBag documentation incrementally.
-6. Keep the site functional after each meaningful change.
-
-The first goal is not a large website. It is a small, polished, maintainable foundation that can grow alongside FetchBag.

@@ -4,9 +4,36 @@
     <meta charset="utf-8">
     <meta name="color-scheme" content="light dark">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Learn how to play Seriousudoku, customize symbols, manage games, use hints, and find keyboard shortcuts and accessibility settings.">
-    <title>Documentation — Seriousudoku</title>
-    <link rel="stylesheet" href="/assets/css/site.css?v=site-appearance">
+    <title>Seriousudoku Guide — Custom Symbol Sets, Hints and Controls</title>
+    <meta name="description" content="Create custom Sudoku symbol sets, adjust pencil marks and highlights, use Magic Undo, and learn keyboard commands in Seriousudoku.">
+    <link rel="canonical" href="https://seriousoftware.com/seriousudoku/documentation/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Seriousoftware",
+          "item": "https://seriousoftware.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Seriousudoku",
+          "item": "https://seriousoftware.com/seriousudoku/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Documentation",
+          "item": "https://seriousoftware.com/seriousudoku/documentation/"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=stage3">
 </head>
 <body class="guide">
     <header>
@@ -53,7 +80,7 @@
                 <p>Each symbol represents a position from 1 to 9. Switch from Arabic to Letters and every 3 becomes a C, including your pencil marks. Your puzzle and progress stay the same. The set you choose also becomes the default for new games. Completed boards keep their appearance.</p>
                 <h3>Color</h3>
                 <p>For Arabic, Roman, Letters, and Shapes, choose <strong>Symbol</strong> to color the symbols or <strong>Background</strong> to color the area behind them. Choose <strong>None</strong> to turn off coloring. Emoji and custom sets keep their original appearance.</p>
-                <h3>Create a custom set</h3>
+                <h3 id="custom-symbol-sets">Create a custom set</h3>
                 <p>Under <strong>Your sets</strong>, tap <strong>Create Symbol Set</strong>. Enter a name and fill in all nine positions under <strong>Nine values</strong>. Each value must be distinct and can contain 1–8 characters. Add a <strong>Spoken label (optional)</strong> if you want a symbol read aloud by a different name.</p>
                 <p>Check the live preview for symbols that look alike. If any value is longer than two characters, pencil marks for the whole set use positions 1–9. Tap <strong>Save</strong>, then select the set to use it.</p>
                 <p>Use <strong>Edit</strong> to revise a set, <strong>Duplicate</strong> to start a variation, or <strong>Delete</strong> to remove it from the list. Saved games keep their original symbols when you edit or delete a set.</p>
@@ -85,7 +112,7 @@
             </section>
             <section id="magic-undo">
                 <h2>Magic Undo</h2>
-                <p>Press and hold <strong>Undo</strong>, then choose <strong>Magic Undo</strong>. Seriousudoku returns to the most recent point when every entry agreed with the solution and selects the cell where the mistake occurred.</p>
+                <p>Press and hold <strong>Undo</strong>, then choose <strong>Magic Undo</strong>. Magic Undo returns the board to its most recent mistake-free state and selects the cell where you went wrong.</p>
                 <p>Magic Undo ignores pencil marks when checking for mistakes. It rewinds every move since that point, including correct entries and changes to marks. Use <strong>Redo</strong> to step forward again. If your entries are correct or the mistake predates the available undo history, the board stays as it is.</p>
                 <div class="documentation__figure documentation__figure--comparison documentation__figure--comparison-pair">
                     <figure class="documentation__comparison-item">
@@ -110,7 +137,7 @@
             </section>
             <section id="difficulty">
                 <h2>Difficulty Levels</h2>
-                <p>Seriousudoku grades each puzzle by the simplest group of techniques that solves it. Each level includes the techniques from the levels above it in this list.</p>
+                <p>Seriousudoku grades each puzzle by the simplest group of techniques that solves it. Each difficulty level builds on the techniques used in the previous levels.</p>
                 <ul>
                     <li><strong>Easy</strong> — Naked singles and hidden singles. Look for a cell with one possible symbol or a symbol with only one place to go.</li>
                     <li><strong>Medium</strong> — Adds locked candidates, naked pairs, and hidden pairs.</li>
@@ -193,6 +220,7 @@
     <footer>
         <div class="footer__container">
             <ul class="footer__links">
+                <li class="footer__link"><a href="/news/">News &amp; Releases</a></li>
                 <li class="footer__link"><a href="/privacy/">Privacy Policy</a></li>
                 <li class="footer__link"><a href="/support/">Support</a></li>
             </ul>

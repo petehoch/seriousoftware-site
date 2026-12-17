@@ -4,9 +4,42 @@
     <meta charset="utf-8">
     <meta name="color-scheme" content="light dark">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Original Sudoku solving technique explanations for Seriousudoku players.">
-    <title>Solving Techniques — Seriousudoku</title>
-    <link rel="stylesheet" href="/assets/css/site.css?v=site-appearance">
+    <title>Sudoku Solving Techniques — Singles, Pairs and Locked Candidates</title>
+    <meta name="description" content="Practice five Sudoku solving techniques on one puzzle. Follow diagrams, test your reasoning, and compare naked and hidden pairs.">
+    <link rel="canonical" href="https://seriousoftware.com/seriousudoku/techniques/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Seriousoftware",
+          "item": "https://seriousoftware.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Seriousudoku",
+          "item": "https://seriousoftware.com/seriousudoku/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Documentation",
+          "item": "https://seriousoftware.com/seriousudoku/documentation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Solving Techniques",
+          "item": "https://seriousoftware.com/seriousudoku/techniques/"
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=stage3-candidates">
 </head>
 <body class="guide">
     <header><div class="header__container"><div class="header__title"><a class="header__home-link" href="/">Seriousoftware</a></div><p class="header__subtitle">Seriousudoku — Sudoku Beyond Numbers</p>
@@ -31,7 +64,7 @@
             <a href="#naked-pairs">Naked Pairs</a>
             <a href="#hidden-pairs">Hidden Pairs</a>
         </nav>
-        <p>Each example starts fresh. <strong>R8C6</strong> means row 8, column 6. Outlines show the groups to check. Look for a circled question mark in the target cell. Underlined digits are candidates, so <strong>26</strong> means 2 or 6. Only the candidates needed for each example are marked.</p>
+        <p>Each example starts fresh. <strong>R8C6</strong> means row 8, column 6. Dashed outlines show the groups to check. Solid squares mark clues that rule out possibilities. A circled question mark identifies the target cell. Underlined digits are candidates. For example, <strong>2, 6</strong> means either 2 or 6. Only the candidates needed for each example are marked.</p>
         <details class="lesson__answer">
             <summary>See the starting puzzle as text</summary>
             <p>Copy these nine rows to try the puzzle on paper. Each dot is an empty cell. Spaces separate the boxes.</p>
@@ -66,15 +99,16 @@
             </g></defs>
         </svg>
         <section id="naked-singles">
-            <h2>Naked Singles</h2>
+            <h2>Naked Singles — Only one possibility</h2>
             <p>Pick one empty cell. Cross off every digit already used in its row, column, or box. When just one candidate survives, you can place it.</p>
             <h3>Which digit fits the cell?</h3>
             <figure class="lesson__diagram">
-                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The circle marks R8C6. Check row 8, column 6, and the bottom-middle box.">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The target is R8C6. A square marks the 9 at R7C5 in the bottom-middle box.">
                     <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="283" width="354" height="34" rx="5"/>
                     <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="203" y="3" width="34" height="354" rx="5"/>
                     <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="123" y="243" width="114" height="114" rx="5"/>
                     <use href="#grid"/>
+                    <rect class="lesson__clue" x="166" y="246" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
                     <circle fill="none" stroke="currentColor" stroke-width="2" cx="220" cy="300" r="15"/>
                     <text class="lesson__mark" x="220" y="307">?</text>
                 </svg>
@@ -87,13 +121,16 @@
             </details>
         </section>
         <section id="hidden-singles">
-            <h2>Hidden Singles</h2>
+            <h2>Hidden Singles — Only one place</h2>
             <p>Choose a missing digit and scan one row, column, or box for every place it could go. A hidden single is the only place left for that digit, even if the cell has other candidates.</p>
             <h3>Where can one digit go?</h3>
             <figure class="lesson__diagram">
-                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="Find the only place for 7 in row 1. The circled cell has two candidates, 2 and 7.">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The 7s at R3C1, R4C4 and R7C7 are boxed. The circled cell in row 1 has candidates 2, 7.">
                     <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="3" width="354" height="34" rx="5"/>
                     <use href="#grid"/>
+                    <rect class="lesson__clue" x="6" y="86" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <rect class="lesson__clue" x="126" y="126" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <rect class="lesson__clue" x="246" y="246" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
                     <circle fill="none" stroke="currentColor" stroke-width="2" cx="300" cy="20" r="15"/>
                     <text class="lesson__mark" x="300" y="27">?</text>
                 </svg>
@@ -106,14 +143,15 @@
             </details>
         </section>
         <section id="locked-candidates">
-            <h2>Locked Candidates</h2>
+            <h2>Locked Candidates — Restricting possibilities</h2>
             <p>When every possible location for a digit in one box falls in the same row, you can cross that digit off elsewhere in the row. This is called pointing. It works with columns, too.</p>
             <h3>Can a box reserve a row?</h3>
             <figure class="lesson__diagram">
-                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The underlined 9s are possibilities in the center box. The circled cell R6C9 has candidates 4 and 9.">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The boxed 9 at R7C5 rules out column 5. R6C4 and R6C6 have underlined 9s. The target R6C9 has candidates 4, 9.">
                     <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="123" y="123" width="114" height="114" rx="5"/>
                     <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="203" width="354" height="34" rx="5"/>
                     <use href="#grid"/>
+                    <rect class="lesson__clue" x="166" y="246" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
                     <text class="lesson__mark" x="140" y="227" font-size="20" text-decoration="underline">9</text>
                     <text class="lesson__mark" x="220" y="227" font-size="20" text-decoration="underline">9</text>
                     <circle fill="none" stroke="currentColor" stroke-width="2" cx="340" cy="220" r="15"/>
@@ -128,40 +166,51 @@
             </details>
         </section>
         <section id="naked-pairs">
-            <h2>Naked Pairs</h2>
+            <h2>Naked Pairs — Two cells, two possibilities</h2>
             <p>Find two cells in one row, column, or box that each have exactly the same two candidates. Together they must use both digits, so other cells in that group can use neither.</p>
             <h3>Which two cells have the same two choices?</h3>
             <figure class="lesson__diagram">
-                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="Row 5 has three gaps. R5C2 and R5C5 each allow 2 or 6. R5C3 allows 2, 6, or 9.">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The boxed 9s at R1C2 and R7C5 restrict R5C2 and R5C5 to candidates 2, 6. The circled R5C3 allows 2, 6, 9.">
                     <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="163" width="354" height="34" rx="5"/>
                     <use href="#grid"/>
-                    <text class="lesson__mark" x="60" y="187" font-size="20" text-decoration="underline">26</text>
-                    <text class="lesson__mark" x="180" y="187" font-size="20" text-decoration="underline">26</text>
+                    <rect class="lesson__clue" x="46" y="6" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <rect class="lesson__clue" x="166" y="246" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <text class="lesson__mark" x="60" y="187" font-size="20" text-decoration="underline">2 6</text>
+                    <text class="lesson__mark" x="180" y="187" font-size="20" text-decoration="underline">2 6</text>
                     <circle fill="none" stroke="currentColor" stroke-width="2" cx="100" cy="180" r="15"/>
                     <text class="lesson__mark" x="100" y="187">?</text>
                 </svg>
                 <figcaption>Row 5 has three gaps. R5C2 and R5C5 each allow 2 or 6. R5C3 allows 2, 6, or 9.</figcaption>
             </figure>
-            <p>Row 5 needs 2, 6, and 9. The 9 at the top of column 2 and the 9 in column 5 exclude 9 from the two underlined cells. What happens if the first takes 2? What if it takes 6?</p>
+            <p>Row 5 needs 2, 6, and 9. The 9s at R1C2 and R7C5 exclude 9 from the two underlined cells. What happens if the first takes 2? What if it takes 6?</p>
             <details class="lesson__answer">
                 <summary>Check your reasoning</summary>
                 <p>In either order, the underlined cells use up 2 and 6. Cross both off at R5C3. <strong>Place 9 in R5C3.</strong> You can leave the order of the pair undecided.</p>
             </details>
         </section>
         <section id="hidden-pairs">
-            <h2>Hidden Pairs</h2>
+            <h2>Hidden Pairs — Two symbols, two places</h2>
             <p>Look for two digits that can appear only in the same two cells of a group. Other candidates can hide the pair. Once you find it, remove those extra candidates from the two cells.</p>
             <h3>Which candidate can you remove from both cells?</h3>
             <figure class="lesson__diagram">
-                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="The underlined digits are the two to investigate. R2C2 and R2C3 each start with three candidates.">
+                <svg fill="currentColor" text-anchor="middle" font-size="24" viewBox="-36 -34 400 398" role="img" aria-label="Row 2 has five gaps. R2C2 and R2C3 each allow 2, 5, 8. The underlined 5 and 8 are absent from the other gaps. R2C5 allows 2, 7. R2C7 allows 2, 9. R2C9 allows only 9.">
                     <rect class="lesson__region" fill="none" stroke="#4285c5" stroke-width="2" stroke-dasharray="6 3" x="3" y="43" width="354" height="34" rx="5"/>
                     <use href="#grid"/>
-                    <text class="lesson__mark" x="60" y="67" font-size="20" text-decoration="underline">58</text>
-                    <text class="lesson__mark" x="100" y="67" font-size="20" text-decoration="underline">58</text>
+                    <text class="lesson__mark" x="60" y="67" font-size="20" text-decoration="underline">5 8</text>
+                    <text class="lesson__mark" x="100" y="67" font-size="20" text-decoration="underline">5 8</text>
                 </svg>
                 <figcaption>The underlined digits are the two to investigate. R2C2 and R2C3 each start with three candidates.</figcaption>
             </figure>
-            <p>Here are all the gaps in row 2. Columns 2 and 3 each allow <strong>2, 5, 8</strong>. Column 5 allows <strong>2, 7</strong>, column 7 allows <strong>2, 9</strong>, and column 9 allows only <strong>9</strong>. Where can 5 and 8 go?</p>
+            <table class="lesson__candidates">
+                <caption>Candidates in row 2</caption>
+                <thead>
+                    <tr><th scope="col">C2</th><th scope="col">C3</th><th scope="col">C5</th><th scope="col">C7</th><th scope="col">C9</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2, <strong>5, 8</strong></td><td>2, <strong>5, 8</strong></td><td>2, 7</td><td>2, 9</td><td>9</td></tr>
+                </tbody>
+            </table>
+            <p>Scan the row for every possible location of 5, then do the same for 8. What would happen if you placed 2 in either of those cells?</p>
             <details class="lesson__answer">
                 <summary>Check your reasoning</summary>
                 <p>Only columns 2 and 3 can take either digit. Putting 2 in one would leave a single cell for both 5 and 8. <strong>Remove 2 from R2C2 and R2C3.</strong> Each now has just 5 and 8. This step rules out a possibility without placing a digit.</p>
@@ -181,6 +230,7 @@
     <footer>
         <div class="footer__container">
             <ul class="footer__links">
+                <li class="footer__link"><a href="/news/">News &amp; Releases</a></li>
                 <li class="footer__link"><a href="/privacy/">Privacy Policy</a></li>
                 <li class="footer__link"><a href="/support/">Support</a></li>
             </ul>
